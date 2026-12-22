@@ -4,6 +4,12 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [0.19.0](https://github.com/bauer-group/CS-Coolify/compare/v0.18.0...v0.19.0) (2026-12-22)
+
+### 🚀 Features
+
+* **proxy:** updated traefik to v3.8 ([7694b1d](https://github.com/bauer-group/CS-Coolify/commit/7694b1d092b998404d1f865c7c0112cd740e9e07))
+
 ## [0.18.0](https://github.com/bauer-group/CS-Coolify/compare/v0.17.0...v0.18.0) (2026-10-10)
 
 ### 🚀 Features
