@@ -67,7 +67,9 @@ entrypoint wiring and the timeouts are compose flags — see the table above):
   wired at both entrypoints so they hit every app **and** Coolify's own
   UI/realtime routes:
   - `bg-compress` — compression, excluding `text/event-stream` (SSE stays
-    unbuffered) and already-compressed media. WebSockets (Coolify's `/app` +
+    unbuffered), media, PDF, archives and binary downloads (compressing those
+    drops `Accept-Ranges` and breaks seeking and Safari video playback). Same
+    type list as Coolify 4.7.7+. WebSockets (Coolify's `/app` +
     `/terminal/ws`) are Upgrade connections and pass through untouched.
   - `bg-headers` — HSTS (1 year, **no** includeSubdomains, **HTTPS-only** — no
     `forceSTSHeader`, so it is never sent on the http entrypoint and an
@@ -162,6 +164,16 @@ Coolify UI → **Server → Proxy → Dynamic Configurations** → add one file:
 Coolify's reserved `coolify.yaml` — verified: Coolify defines no `tls` block, so
 our `tls.options.default` is authoritative, and only the `gzip` /
 `redirect-to-https` middleware names, which this file avoids.)
+
+> **Updating the file on a live proxy:** the UI overwrites it in place. If
+> Traefik reads it in that moment, *every* router answers 404 for about 2 seconds
+> (measured in about 1 of 4 saves), then it recovers by itself. To avoid that,
+> put the new version next to the directory and swap it in atomically:
+>
+> ```bash
+> # new file uploaded as /data/coolify/proxy/bg-defaults.yml.new
+> sudo mv /data/coolify/proxy/bg-defaults.yml.new /data/coolify/proxy/dynamic/bg-defaults.yml
+> ```
 
 ### 2. Proxy compose (hardened)
 

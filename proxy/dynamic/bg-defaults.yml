@@ -65,27 +65,55 @@ http:
     # Named bg-compress, NOT `gzip`: Coolify already defines a `gzip` middleware
     # in coolify.yaml, and reusing the name in the same @file namespace would
     # collide. Excludes text/event-stream so SSE is never buffered/broken
-    # (Traefik compress + SSE is a documented hazard), plus already-compressed
-    # media. Coolify's WebSockets (/app soketi, /terminal/ws) are Upgrade
-    # connections and pass through uncompressed.
+    # (Traefik compress + SSE is a documented hazard), plus media, PDF, archives
+    # and binary downloads: compressing those drops `Accept-Ranges` and breaks
+    # seeking, resumable downloads and Safari video playback.
+    # The list equals TRAEFIK_GZIP_EXCLUDED_CONTENT_TYPES in Coolify (4.7.7+,
+    # bootstrap/helpers/constants.php). Keep it complete: this middleware wraps
+    # Coolify's per-app one, so a type missing here is compressed anyway. Only
+    # exact types match, there is no `video/*`.
+    # Coolify's WebSockets (/app soketi, /terminal/ws) are Upgrade connections
+    # and pass through uncompressed.
     bg-compress:
       compress:
         excludedContentTypes:
           - text/event-stream
-          - image/jpeg
-          - image/png
-          - image/webp
-          - image/avif
-          - image/gif
           - video/mp4
           - video/webm
+          - video/ogg
+          - video/quicktime
+          - video/x-matroska
+          - video/x-msvideo
+          - video/mpeg
+          - video/mp2t
+          - video/3gpp
+          - video/x-m4v
+          - video/x-flv
           - audio/mpeg
+          - audio/mp4
+          - audio/aac
           - audio/ogg
+          - audio/opus
+          - audio/webm
+          - audio/wav
+          - audio/x-wav
+          - audio/flac
+          - audio/x-m4a
+          - image/jpeg
+          - image/png
+          - image/gif
+          - image/webp
+          - image/avif
+          - application/pdf
+          - application/octet-stream
           - application/zip
           - application/gzip
-          - application/x-bzip2
+          - application/x-gzip
+          - application/zstd
           - application/x-7z-compressed
           - application/x-rar-compressed
+          - application/x-bzip2
+          - application/x-xz
           - application/x-tar
         minResponseBodyBytes: 256
 
