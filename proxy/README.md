@@ -93,7 +93,7 @@ and a global one would fight the ACME HTTP-01 challenge). Add those per app.
 
 ### Expected log noise at every proxy start
 
-Once per start — and **only** at start — Traefik logs:
+At most once per start (it is a race) — and **only** at start — Traefik logs:
 
 ```text
 ERR middleware "bg-default@file" does not exist  routerName=ping@internal
@@ -105,7 +105,7 @@ misconfiguration: Traefik applies its first config generation as soon as the
 `internal` provider reports and does not wait for the file provider, so the two
 internal routers are built while the middleware map is still empty. The next
 generation merges the file config and both routers come up normally — verified
-on `traefik:v3.7`: the runtime API reports both `status=enabled` with
+on `traefik:v3.8`: the runtime API reports both `status=enabled` with
 `mw=[bg-default@file]`, and `wget -qO- http://localhost:80/ping` returns `OK`.
 Neither the healthcheck nor the ACME HTTP-01 challenge is affected.
 Upstream: [traefik#9779](https://github.com/traefik/traefik/issues/9779),
@@ -127,7 +127,7 @@ backend header is ever exposed on that path.
 
 **Compose structure (reverts on regeneration):**
 
-- Traefik pinned to **v3.7** (the version Coolify 4.4's template ships)
+- Traefik pinned to **v3.8** (the version Coolify's template ships since 4.7.9)
 - **Dashboard OFF** — no `8080` publish, no dashboard router (stock exposes a
   dead `:8080` port with `--api.insecure=false`). Coolify does not need it — it
   tracks proxy status by Docker container state, not the Traefik API.
@@ -332,7 +332,7 @@ logs or the app's generated labels).
   `--accesslog.*` flags with Coolify's set. A custom filtered access log (e.g.
   without query strings) is therefore best-effort at most.
 - **Version pin is best-effort** — a regen sets `image:` to Coolify's template
-  version (v3.7 in Coolify 4.4).
+  version (v3.8 since Coolify 4.7.9, v3.7 in 4.4.0 – 4.7.8).
 
 ---
 
