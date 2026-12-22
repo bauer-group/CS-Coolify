@@ -174,7 +174,12 @@ tls:
         - TLS_RSA_WITH_AES_256_GCM_SHA384
         - TLS_RSA_WITH_AES_128_CBC_SHA
         - TLS_RSA_WITH_AES_256_CBC_SHA
+      # X25519MLKEM768 = hybrid post-quantum key exchange (TLS 1.3 only), guards
+      # against "harvest now, decrypt later". Go enables it by default, but an
+      # explicit list replaces the defaults, so it must be named here. Clients
+      # without it fall back to the classical curves below.
       curvePreferences:
+        - X25519MLKEM768
         - X25519
         - secp521r1
         - secp384r1

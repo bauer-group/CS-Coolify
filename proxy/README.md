@@ -83,6 +83,8 @@ entrypoint wiring and the timeouts are compose flags — see the table above):
 - **Global TLS policy** — `tls.options.default` with `minVersion: TLS 1.1` and a
   legacy-compatible cipher list (the EDGEPROXY posture — keeps old clients
   online). Applies to every router; **override per app for stricter TLS**.
+  Modern clients negotiate the hybrid **post-quantum** key exchange
+  `X25519MLKEM768`; all others fall back to the classical curves.
 - **respondingTimeouts** on both entrypoints — `readTimeout=0s`/`writeTimeout=0s`
   (unbounded body/response for large uploads, S3/MinIO multipart, SSE) and
   `idleTimeout=300s` (keeps quiet WebSocket connections alive).
