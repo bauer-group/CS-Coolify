@@ -4,6 +4,16 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [0.20.0](https://github.com/bauer-group/CS-Coolify/compare/v0.19.0...v0.20.0) (2026-12-22)
+
+### 🚀 Features
+
+* **proxy:** enabled post-quantum tls key exchange ([441d6bc](https://github.com/bauer-group/CS-Coolify/commit/441d6bc043a5884573acebcfc76322d4cc50449e))
+
+### 🐛 Bug Fixes
+
+* **proxy:** fixed broken seeking in media and pdf responses ([a01c033](https://github.com/bauer-group/CS-Coolify/commit/a01c033093f4c417a84af516aff8c49fd413d331))
+
 ## [0.19.0](https://github.com/bauer-group/CS-Coolify/compare/v0.18.0...v0.19.0) (2026-12-22)
 
 ### 🚀 Features
